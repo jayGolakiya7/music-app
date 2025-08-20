@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-Player - Music Player</title>
+    <meta name="description" content="A beautiful, modern music player web app">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+    <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🎵 M-Player</h1>
+            <p class="subtitle">Your Personal Music Companion</p>
+        </header>
+
+        <!-- Main Player -->
+        <main class="player">
+            <!-- Album Art -->
+            <div class="album-art-container">
+                <div class="album-art" id="albumArt">
+                    <div class="default-art">
+                        <span class="music-icon">🎵</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Song Info -->
+            <div class="song-info">
+                <h2 class="song-title" id="songTitle">No song playing</h2>
+                <p class="artist" id="artist">Select a song to start</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-info">
+                    <span class="current-time" id="currentTime">0:00</span>
+                    <span class="total-time" id="totalTime">0:00</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-btn" id="prevBtn" title="Previous">
+                    <span class="icon">⏮</span>
+                </button>
+                <button class="control-btn play-btn" id="playBtn" title="Play/Pause">
+                    <span class="icon">▶</span>
+                </button>
+                <button class="control-btn" id="nextBtn" title="Next">
+                    <span class="icon">⏭</span>
+                </button>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-container">
+                <span class="volume-icon">🔊</span>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+            </div>
+        </main>
+
+        <!-- Playlist -->
+        <section class="playlist-section">
+            <div class="playlist-header">
+                <h3>Playlist</h3>
+                <button class="add-song-btn" id="addSongBtn">+ Add Song</button>
+            </div>
+            <div class="playlist" id="playlist">
+                <!-- Songs will be added here dynamically -->
+            </div>
+        </section>
+
+        <!-- Add Song Modal -->
+        <div class="modal" id="addSongModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Song</h3>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form class="add-song-form" id="addSongForm">
+                    <div class="form-group">
+                        <label for="songName">Song Name:</label>
+                        <input type="text" id="songName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="artistName">Artist:</label>
+                        <input type="text" id="artistName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="audioFile">Audio File:</label>
+                        <input type="file" id="audioFile" accept="audio/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="albumArtFile">Album Art (optional):</label>
+                        <input type="file" id="albumArtFile" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelAdd">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Song</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Audio Element -->
+        <audio id="audioPlayer" preload="metadata"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
